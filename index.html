@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BMW — The Ultimate Driving Machine</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400&family=Barlow+Condensed:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --white:#ffffff;--black:#000000;--gray-light:#f6f6f6;--gray-mid:#e0e0e0;
+  --gray-dark:#767676;--gray-deep:#1a1a1a;--blue:#1c69d4;--blue-lt:#4a90d9;
+  --transition:.35s cubic-bezier(.4,0,.2,1);
+  --font:'Barlow','Helvetica Neue',Helvetica,sans-serif;
+  --font-c:'Barlow Condensed','Helvetica Neue',Helvetica,sans-serif;
+  --nav:72px;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;font-size:16px}
+body{font-family:var(--font);color:var(--black);background:var(--white);overflow-x:hidden}
+::-webkit-scrollbar{width:5px}::-webkit-scrollbar-track{background:var(--gray-light)}::-webkit-scrollbar-thumb{background:var(--black)}
+
+/* ── NAV ── */
+#nav{position:fixed;top:0;left:0;right:0;z-index:1000;height:var(--nav);display:flex;align-items:center;justify-content:space-between;padding:0 clamp(20px,5vw,60px);background:rgba(255,255,255,.06);backdrop-filter:blur(20px) saturate(1.6);-webkit-backdrop-filter:blur(20px) saturate(1.6);border-bottom:1px solid rgba(255,255,255,.12);transition:background var(--transition),border-color var(--transition),box-shadow var(--transition)}
+#nav.scrolled{background:rgba(255,255,255,.97);border-bottom:1px solid var(--gray-mid);box-shadow:0 2px 24px rgba(0,0,0,.08)}
+.nav-logo{display:flex;align-items:center;gap:12px;text-decoration:none}
+.nav-logo svg{height:38px;width:auto}
+.nav-links{display:flex;gap:32px;list-style:none}
+.nav-links a{text-decoration:none;font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--white);position:relative;padding-bottom:4px;transition:color var(--transition)}
+#nav.scrolled .nav-links a{color:var(--black)}
+.nav-links a.active::after,.nav-links a:hover::after{width:100%}
+.nav-links a::after{content:'';position:absolute;bottom:0;left:0;width:0;height:1.5px;background:currentColor;transition:width var(--transition)}
+.nav-links a.active{color:var(--blue-lt)}
+#nav.scrolled .nav-links a.active{color:var(--blue)}
+.btn-nav{font-family:var(--font);font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding:10px 24px;border:1.5px solid rgba(255,255,255,.65);background:transparent;color:var(--white);cursor:pointer;transition:all var(--transition)}
+#nav.scrolled .btn-nav{border-color:var(--black);color:var(--black)}
+.btn-nav:hover{background:var(--white);color:var(--black)}
+#nav.scrolled .btn-nav:hover{background:var(--black);color:var(--white)}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:8px;background:none;border:none}
+.hamburger span{display:block;width:26px;height:1.5px;background:var(--white);transition:background var(--transition)}
+#nav.scrolled .hamburger span{background:var(--black)}
+.mobile-menu{position:fixed;top:var(--nav);left:0;right:0;background:var(--white);z-index:999;padding:32px clamp(24px,8vw,60px);transform:translateY(-110%);transition:transform .4s cubic-bezier(.4,0,.2,1);box-shadow:0 20px 60px rgba(0,0,0,.15)}
+.mobile-menu.open{transform:translateY(0)}
+.mobile-menu ul{list-style:none}
+.mobile-menu ul li{border-bottom:1px solid var(--gray-mid)}
+.mobile-menu ul a{display:block;padding:18px 0;font-family:var(--font-c);font-size:24px;font-weight:700;text-transform:uppercase;text-decoration:none;color:var(--black);transition:color var(--transition)}
+.mobile-menu ul a:hover,.mobile-menu ul a.active{color:var(--blue)}
+
+/* ── HERO ── */
+#hero{position:relative;width:100%;height:100vh;min-height:600px;overflow:hidden;background:var(--black);display:flex;align-items:center}
+.hero-bg{position:absolute;inset:0;background:radial-gradient(ellipse at 72% 50%,rgba(28,105,212,.2) 0%,transparent 60%),linear-gradient(135deg,rgba(0,0,0,.85) 0%,rgba(0,0,0,.3) 50%,rgba(0,0,0,.7) 100%);z-index:1}
+.hero-car{position:absolute;right:-2%;bottom:0;width:72%;max-width:1000px;z-index:0;animation:carIn 1.4s cubic-bezier(.16,1,.3,1) forwards;opacity:0;transform:translateX(80px)}
+@keyframes carIn{to{opacity:1;transform:translateX(0)}}
+.hero-content{position:relative;z-index:2;padding:0 clamp(24px,8vw,120px);max-width:640px}
+.hero-tag{display:inline-flex;align-items:center;gap:10px;font-family:var(--font-c);font-size:11px;font-weight:600;letter-spacing:.28em;text-transform:uppercase;color:var(--blue-lt);margin-bottom:22px;opacity:0;animation:fadeUp .8s .3s forwards}
+.hero-tag::before{content:'';width:32px;height:1px;background:var(--blue-lt)}
+.hero-title{font-family:var(--font-c);font-size:clamp(56px,7.5vw,104px);font-weight:800;line-height:.9;color:var(--white);text-transform:uppercase;letter-spacing:-.01em;margin-bottom:28px;overflow:hidden}
+.htl{display:block;opacity:0;transform:translateY(100%)}
+.htl:nth-child(1){animation:slideUp .9s .5s cubic-bezier(.16,1,.3,1) forwards}
+.htl:nth-child(2){animation:slideUp .9s .65s cubic-bezier(.16,1,.3,1) forwards}
+.htl:nth-child(3){color:var(--blue-lt);font-style:italic;animation:slideUp .9s .8s cubic-bezier(.16,1,.3,1) forwards}
+@keyframes slideUp{to{opacity:1;transform:translateY(0)}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+.hero-desc{font-size:15px;font-weight:300;line-height:1.72;color:rgba(255,255,255,.7);max-width:380px;margin-bottom:44px;opacity:0;animation:fadeUp .9s 1s forwards}
+.hero-btns{display:flex;gap:14px;flex-wrap:wrap;opacity:0;animation:fadeUp .9s 1.15s forwards}
+.btn-primary{font-family:var(--font);font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;padding:16px 38px;background:var(--white);color:var(--black);border:none;cursor:pointer;transition:all var(--transition);position:relative;overflow:hidden}
+.btn-primary::before{content:'';position:absolute;inset:0;background:var(--blue);transform:scaleX(0);transform-origin:left;transition:transform var(--transition)}
+.btn-primary:hover::before{transform:scaleX(1)}
+.btn-primary span{position:relative;z-index:1;transition:color var(--transition)}
+.btn-primary:hover span{color:var(--white)}
+.btn-outline{font-family:var(--font);font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;padding:16px 38px;background:transparent;color:var(--white);border:1.5px solid rgba(255,255,255,.45);cursor:pointer;transition:all var(--transition);text-decoration:none;display:inline-flex;align-items:center}
+.btn-outline:hover{background:rgba(255,255,255,.1);border-color:var(--white)}
+.hero-scroll{position:absolute;bottom:36px;left:50%;transform:translateX(-50%);z-index:2;display:flex;flex-direction:column;align-items:center;gap:10px;opacity:0;animation:fadeUp 1s 1.5s forwards}
+.hero-scroll span{font-size:9px;letter-spacing:.25em;text-transform:uppercase;color:rgba(255,255,255,.4);font-weight:600}
+.scroll-line{width:1px;height:48px;background:linear-gradient(to bottom,rgba(255,255,255,.45),transparent);animation:pulse 2s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:.3}50%{opacity:1}}
+
+/* ── SECTION COMMONS ── */
+.sec-label{font-family:var(--font-c);font-size:11px;font-weight:700;letter-spacing:.3em;text-transform:uppercase;color:var(--blue);margin-bottom:14px}
+.sec-title{font-family:var(--font-c);font-size:clamp(38px,4.8vw,66px);font-weight:800;line-height:.95;text-transform:uppercase;letter-spacing:-.01em}
+.sec-sub{font-size:15px;font-weight:300;color:var(--gray-dark);line-height:1.7;max-width:480px;margin-top:16px}
+
+/* ── MODELS PREVIEW ── */
+#models-preview{padding:clamp(60px,8vw,120px) clamp(24px,8vw,120px);background:var(--gray-light)}
+.mp-header{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:56px;gap:24px;flex-wrap:wrap}
+.mp-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.mp-card{background:var(--white);overflow:hidden;cursor:pointer;transition:box-shadow var(--transition),transform var(--transition)}
+.mp-card:hover{box-shadow:0 20px 56px rgba(0,0,0,.13);transform:translateY(-6px)}
+.mp-img{width:100%;aspect-ratio:16/10;overflow:hidden;background:#eee;display:flex;align-items:center;justify-content:center}
+.mp-img svg{width:100%;height:100%;transition:transform .65s cubic-bezier(.4,0,.2,1)}
+.mp-card:hover .mp-img svg{transform:scale(1.06)}
+.mp-info{padding:22px 24px 28px;border-top:3px solid transparent;transition:border-color var(--transition)}
+.mp-card:hover .mp-info{border-color:var(--blue)}
+.mp-series{font-size:10px;letter-spacing:.28em;text-transform:uppercase;color:var(--blue);font-weight:700;margin-bottom:6px}
+.mp-name{font-family:var(--font-c);font-size:26px;font-weight:800;text-transform:uppercase;margin-bottom:12px}
+.mp-specs{display:flex;gap:20px;padding:14px 0;border-top:1px solid var(--gray-mid);border-bottom:1px solid var(--gray-mid);margin-bottom:16px}
+.sp-val{font-family:var(--font-c);font-size:22px;font-weight:700;line-height:1}
+.sp-u{font-size:11px;font-weight:700;color:var(--blue)}
+.sp-lbl{font-size:10px;color:var(--gray-dark);text-transform:uppercase;letter-spacing:.1em;margin-top:3px;font-weight:600}
+.mp-link{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--black);text-decoration:none;display:inline-flex;align-items:center;gap:8px}
+.mp-link svg{width:14px;height:14px;transition:transform var(--transition)}
+.mp-link:hover svg{transform:translateX(5px)}
+.view-all-btn{display:inline-flex;align-items:center;gap:10px;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;color:var(--black);padding:14px 32px;border:1.5px solid var(--black);transition:all var(--transition)}
+.view-all-btn:hover{background:var(--black);color:var(--white)}
+.mp-footer{text-align:center;margin-top:48px}
+
+/* ── STATS ── */
+#stats{background:var(--black);padding:80px clamp(24px,8vw,120px);display:grid;grid-template-columns:repeat(4,1fr);gap:40px}
+.st-item{text-align:center}
+.st-num{font-family:var(--font-c);font-size:clamp(44px,5vw,72px);font-weight:800;color:var(--white);line-height:1;letter-spacing:-.02em}
+.st-unit{color:var(--blue-lt);font-weight:300}
+.st-div{width:32px;height:1px;background:var(--blue);margin:10px auto 0}
+.st-lbl{font-size:11px;font-weight:600;letter-spacing:.15em;text-transform:uppercase;color:rgba(255,255,255,.35);margin-top:12px}
+
+/* ── SERVICES ── */
+#services{padding:clamp(60px,8vw,120px) clamp(24px,8vw,120px)}
+.srv-hd{text-align:center;margin-bottom:60px}
+.srv-hd .sec-sub{margin:14px auto 0}
+.srv-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.srv-card{position:relative;overflow:hidden;cursor:pointer;aspect-ratio:3/4;display:flex;flex-direction:column;justify-content:flex-end;transition:transform var(--transition)}
+.srv-card:hover{transform:translateY(-8px)}
+.srv-bg{position:absolute;inset:0;transition:transform .65s cubic-bezier(.4,0,.2,1)}
+.srv-card:hover .srv-bg{transform:scale(1.06)}
+.srv-card:nth-child(1) .srv-bg{background:linear-gradient(160deg,#0a1628 0%,#1c3a6e 40%,#1c69d4 100%)}
+.srv-card:nth-child(2) .srv-bg{background:linear-gradient(160deg,#0d0d0d 0%,#2a2a2a 55%,#444 100%)}
+.srv-card:nth-child(3) .srv-bg{background:linear-gradient(160deg,#0a180a 0%,#1a3a1a 55%,#2a6a2a 100%)}
+.srv-ov{position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.88) 0%,rgba(0,0,0,.18) 55%,transparent 100%)}
+.srv-icon{position:absolute;top:32px;left:32px;width:50px;height:50px;border:1.5px solid rgba(255,255,255,.28);display:flex;align-items:center;justify-content:center}
+.srv-icon svg{width:24px;height:24px}
+.srv-icon svg path,.srv-icon svg rect,.srv-icon svg circle,.srv-icon svg line{stroke:rgba(255,255,255,.8);fill:none;stroke-width:1.5}
+.srv-body{position:relative;z-index:1;padding:32px}
+.srv-num{font-size:10px;letter-spacing:.3em;color:rgba(255,255,255,.38);text-transform:uppercase;margin-bottom:10px;font-weight:600}
+.srv-title{font-family:var(--font-c);font-size:28px;font-weight:800;text-transform:uppercase;color:var(--white);line-height:1.05;margin-bottom:10px}
+.srv-desc{font-size:13px;font-weight:300;color:rgba(255,255,255,.58);line-height:1.6;margin-bottom:20px}
+.srv-btn{display:inline-flex;align-items:center;gap:8px;font-size:10px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--white);text-decoration:none;border-bottom:1px solid rgba(255,255,255,.28);padding-bottom:4px;transition:border-color var(--transition)}
+.srv-btn:hover{border-color:var(--white)}
+.srv-btn svg{width:13px;height:13px;transition:transform var(--transition)}
+.srv-btn svg path{stroke:var(--white);fill:none;stroke-width:2}
+.srv-card:hover .srv-btn svg{transform:translateX(5px)}
+
+/* ── CTA BANNER ── */
+#cta-banner{background:var(--blue);padding:80px clamp(24px,8vw,120px);display:flex;align-items:center;justify-content:space-between;gap:40px;flex-wrap:wrap}
+.cta-text h2{font-family:var(--font-c);font-size:clamp(32px,4vw,54px);font-weight:800;text-transform:uppercase;color:var(--white);line-height:1;margin-bottom:10px}
+.cta-text p{font-size:14px;font-weight:300;color:rgba(255,255,255,.72);max-width:420px}
+.cta-form{display:flex;gap:0;flex-wrap:wrap;gap:10px}
+.cta-input{font-family:var(--font);font-size:14px;padding:16px 24px;border:1.5px solid rgba(255,255,255,.38);background:rgba(255,255,255,.1);color:var(--white);outline:none;min-width:280px;transition:border-color var(--transition)}
+.cta-input::placeholder{color:rgba(255,255,255,.48)}
+.cta-input:focus{border-color:var(--white)}
+.cta-submit{font-family:var(--font);font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;padding:16px 36px;background:var(--white);color:var(--blue);border:none;cursor:pointer;transition:all var(--transition);white-space:nowrap}
+.cta-submit:hover{background:var(--black);color:var(--white)}
+
+/* ── FOOTER ── */
+footer{background:var(--black);color:rgba(255,255,255,.85)}
+.ft-top{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:48px;padding:72px clamp(24px,8vw,120px) 56px;border-bottom:1px solid rgba(255,255,255,.07)}
+.ft-brand p{font-size:13px;font-weight:300;color:rgba(255,255,255,.4);line-height:1.7;max-width:260px;margin:20px 0 28px}
+.social-links{display:flex;gap:10px}
+.soc-link{width:36px;height:36px;border:1px solid rgba(255,255,255,.13);display:flex;align-items:center;justify-content:center;text-decoration:none;transition:all var(--transition)}
+.soc-link:hover{background:var(--blue);border-color:var(--blue)}
+.soc-link svg{width:15px;height:15px}
+.soc-link svg path{stroke:rgba(255,255,255,.65);fill:none;stroke-width:1.5;transition:stroke var(--transition)}
+.soc-link:hover svg path{stroke:var(--white)}
+.ft-col h5{font-family:var(--font-c);font-size:11px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--white);margin-bottom:22px}
+.ft-col ul{list-style:none;display:flex;flex-direction:column;gap:11px}
+.ft-col ul a{text-decoration:none;font-size:13px;font-weight:300;color:rgba(255,255,255,.4);transition:color var(--transition)}
+.ft-col ul a:hover{color:var(--white)}
+.ft-bot{display:flex;align-items:center;justify-content:space-between;padding:22px clamp(24px,8vw,120px);gap:20px;flex-wrap:wrap}
+.ft-bot p{font-size:11px;color:rgba(255,255,255,.22);font-weight:300}
+.ft-legal{display:flex;gap:22px}
+.ft-legal a{font-size:11px;font-weight:400;color:rgba(255,255,255,.28);text-decoration:none;letter-spacing:.05em;transition:color var(--transition)}
+.ft-legal a:hover{color:rgba(255,255,255,.65)}
+
+/* ── REVEAL ── */
+.reveal{opacity:0;transform:translateY(36px);transition:opacity .8s cubic-bezier(.4,0,.2,1),transform .8s cubic-bezier(.4,0,.2,1)}
+.reveal.visible{opacity:1;transform:translateY(0)}
+.rd1{transition-delay:.15s}.rd2{transition-delay:.3s}.rd3{transition-delay:.45s}
+
+/* ── RESPONSIVE ── */
+@media(max-width:1024px){.mp-grid{grid-template-columns:repeat(2,1fr)}.ft-top{grid-template-columns:1fr 1fr;gap:36px}#stats{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:768px){.nav-links,.btn-nav{display:none}.hamburger{display:flex}.srv-grid{grid-template-columns:1fr}.mp-grid{grid-template-columns:1fr}.ft-top{grid-template-columns:1fr}#cta-banner{flex-direction:column}.cta-input{min-width:100%}.cta-form{width:100%}.cta-submit{width:100%;text-align:center}}
+@media(max-width:480px){#stats{grid-template-columns:1fr 1fr}.hero-btns{flex-direction:column}}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="nav">
+  <a href="index.html" class="nav-logo">
+    <svg viewBox="0 0 130 42" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="21" cy="21" r="19.5" stroke="white" stroke-width="1.5" fill="none" class="nl"/>
+      <circle cx="21" cy="21" r="14" stroke="white" stroke-width="1" fill="none" class="nl" opacity=".4"/>
+      <path d="M21 7A14 14 0 0135 21L21 21Z" fill="#1c69d4" opacity=".9"/>
+      <path d="M21 35A14 14 0 017 21L21 21Z" fill="#1c69d4" opacity=".9"/>
+      <path d="M21 7A14 14 0 007 21L21 21Z" fill="white" opacity=".9"/>
+      <path d="M21 35A14 14 0 0035 21L21 21Z" fill="white" opacity=".9"/>
+      <text x="48" y="16" font-family="'Barlow Condensed',sans-serif" font-size="14" font-weight="800" letter-spacing="2" class="nt" fill="white">BMW</text>
+      <text x="48" y="30" font-family="'Barlow',sans-serif" font-size="8" font-weight="300" letter-spacing="3.5" class="nt" fill="white">SHEER DRIVING</text>
+    </svg>
+  </a>
+  <ul class="nav-links">
+    <li><a href="index.html" class="active">Home</a></li>
+    <li><a href="models.html">Models</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+  <button class="btn-nav" onclick="location.href='models.html'">Find a Car</button>
+  <button class="hamburger" id="hbtn" aria-label="Menu"><span></span><span></span><span></span></button>
+</nav>
+<div class="mobile-menu" id="mmenu">
+  <ul>
+    <li><a href="index.html" class="active mob">Home</a></li>
+    <li><a href="models.html" class="mob">Models</a></li>
+    <li><a href="contact.html" class="mob">Contact</a></li>
+  </ul>
+</div>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-car">
+    <svg viewBox="0 0 900 400" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <ellipse cx="450" cy="372" rx="348" ry="17" fill="rgba(0,0,0,.5)"/>
+      <path d="M80 280C80 280 130 220 200 200C250 185 350 170 450 165C560 160 660 170 720 180C780 192 820 220 830 248L840 280Z" fill="#1a1a1a"/>
+      <path d="M220 200C260 160 320 140 400 132C480 124 570 130 640 148C700 162 730 185 740 200Z" fill="#111"/>
+      <path d="M80 280L100 248C120 228 160 210 200 200L220 200L200 248Z" fill="#222"/>
+      <path d="M740 200L760 200C790 205 820 225 835 248L840 280L720 280Z" fill="#1d1d1d"/>
+      <path d="M225 200L400 132L450 130L460 200Z" fill="rgba(100,160,255,.15)" stroke="rgba(200,220,255,.2)" stroke-width="1"/>
+      <path d="M540 130L640 148L740 200L530 200Z" fill="rgba(100,160,255,.12)" stroke="rgba(200,220,255,.15)" stroke-width="1"/>
+      <rect x="115" y="238" width="28" height="30" rx="4" fill="#111" stroke="rgba(200,200,200,.4)" stroke-width="1"/>
+      <rect x="148" y="238" width="28" height="30" rx="4" fill="#111" stroke="rgba(200,200,200,.4)" stroke-width="1"/>
+      <path d="M88 252L115 245L115 268L88 272Z" fill="rgba(255,255,200,.9)"/>
+      <path d="M90 248L130 240" stroke="rgba(255,255,200,.7)" stroke-width="2" stroke-linecap="round"/>
+      <path d="M812 245L840 248L840 275L812 278Z" fill="rgba(220,40,40,.85)"/>
+      <path d="M800 245L812 245L812 278L800 278Z" fill="rgba(220,40,40,.5)"/>
+      <path d="M270 200L265 278" stroke="rgba(255,255,255,.06)" stroke-width="1"/>
+      <path d="M450 165L445 278" stroke="rgba(255,255,255,.06)" stroke-width="1"/>
+      <path d="M620 170L615 278" stroke="rgba(255,255,255,.06)" stroke-width="1"/>
+      <path d="M90 255Q450 235 830 255" stroke="rgba(28,105,212,.3)" stroke-width="1.5"/>
+      <circle cx="215" cy="295" r="55" fill="#111" stroke="rgba(150,150,150,.3)" stroke-width="2"/>
+      <circle cx="215" cy="295" r="40" fill="#0a0a0a" stroke="rgba(200,200,200,.15)" stroke-width="1"/>
+      <circle cx="215" cy="295" r="22" fill="#141414"/>
+      <g stroke="rgba(200,200,200,.4)" stroke-width="2"><line x1="215" y1="273" x2="215" y2="317"/><line x1="193" y1="295" x2="237" y2="295"/><line x1="199" y1="279" x2="231" y2="311"/><line x1="231" y1="279" x2="199" y2="311"/></g>
+      <circle cx="215" cy="295" r="10" fill="#1c69d4"/>
+      <line x1="215" y1="285" x2="215" y2="295" stroke="white" stroke-width="1.5"/>
+      <line x1="205" y1="295" x2="215" y2="295" stroke="white" stroke-width="1.5"/>
+      <circle cx="660" cy="295" r="55" fill="#111" stroke="rgba(150,150,150,.3)" stroke-width="2"/>
+      <circle cx="660" cy="295" r="40" fill="#0a0a0a" stroke="rgba(200,200,200,.15)" stroke-width="1"/>
+      <circle cx="660" cy="295" r="22" fill="#141414"/>
+      <g stroke="rgba(200,200,200,.4)" stroke-width="2"><line x1="660" y1="273" x2="660" y2="317"/><line x1="638" y1="295" x2="682" y2="295"/><line x1="644" y1="279" x2="676" y2="311"/><line x1="676" y1="279" x2="644" y2="311"/></g>
+      <circle cx="660" cy="295" r="10" fill="#1c69d4"/>
+      <line x1="660" y1="285" x2="660" y2="295" stroke="white" stroke-width="1.5"/>
+      <line x1="650" y1="295" x2="660" y2="295" stroke="white" stroke-width="1.5"/>
+      <path d="M800 195L840 190L840 200L800 202Z" fill="#111" stroke="rgba(255,255,255,.1)" stroke-width=".5"/>
+      <text x="755" y="268" font-family="'Barlow Condensed',sans-serif" font-size="13" font-weight="700" fill="rgba(200,200,200,.8)" letter-spacing="1">M4</text>
+    </svg>
+  </div>
+  <div class="hero-content">
+    <span class="hero-tag">BMW M Series · 2025</span>
+    <h1 class="hero-title">
+      <span class="htl">The</span>
+      <span class="htl">Ultimate</span>
+      <span class="htl">Machine.</span>
+    </h1>
+    <p class="hero-desc">Experience the pinnacle of automotive engineering. Where precision meets passion — built for those who demand nothing less than extraordinary.</p>
+    <div class="hero-btns">
+      <button class="btn-primary" onclick="location.href='models.html'"><span>Explore Models</span></button>
+      <a href="contact.html" class="btn-outline">Book a Test Drive</a>
+    </div>
+  </div>
+  <div class="hero-scroll"><span>Scroll</span><div class="scroll-line"></div></div>
+</section>
+
+<!-- MODELS PREVIEW -->
+<section id="models-preview">
+  <div class="mp-header">
+    <div>
+      <p class="sec-label reveal">Featured Models</p>
+      <h2 class="sec-title reveal rd1">Icons of<br>Performance.</h2>
+      <p class="sec-sub reveal rd2">Three legends. Infinite possibilities.</p>
+    </div>
+    <a href="models.html" class="view-all-btn reveal rd2">
+      View All Models
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+    </a>
+  </div>
+  <div class="mp-grid">
+    <!-- M4 -->
+    <div class="mp-card reveal">
+      <div class="mp-img">
+        <svg viewBox="0 0 560 320" xmlns="http://www.w3.org/2000/svg">
+          <rect width="560" height="320" fill="#f0f0f0"/>
+          <ellipse cx="280" cy="295" rx="220" ry="12" fill="rgba(0,0,0,.12)"/>
+          <path d="M50 220C50 220 90 170 160 155C210 143 310 135 380 135C450 136 510 150 535 170L545 220Z" fill="#c41e3a"/>
+          <path d="M165 155C200 120 270 105 340 100C400 96 450 105 490 125L500 155Z" fill="#b01830"/>
+          <path d="M50 220L72 188C88 168 125 152 165 150L180 188Z" fill="#d42040"/>
+          <path d="M490 125L510 128C530 138 542 160 545 178L545 220L480 220Z" fill="#c41e3a"/>
+          <path d="M172 152L340 100L370 100L375 152Z" fill="rgba(180,210,255,.25)" stroke="rgba(255,255,255,.3)" stroke-width=".8"/>
+          <path d="M375 100L450 110L490 125L490 152L378 152Z" fill="rgba(180,210,255,.2)" stroke="rgba(255,255,255,.2)" stroke-width=".8"/>
+          <rect x="76" y="188" width="22" height="22" rx="3" fill="#111" stroke="rgba(200,200,200,.5)" stroke-width=".8"/>
+          <rect x="102" y="188" width="22" height="22" rx="3" fill="#111" stroke="rgba(200,200,200,.5)" stroke-width=".8"/>
+          <path d="M55 192L76 186L76 208L55 212Z" fill="rgba(255,255,200,.95)"/>
+          <path d="M522 178L545 178L545 205L522 208Z" fill="rgba(200,30,30,.9)"/>
+          <circle cx="148" cy="238" r="44" fill="#1a1a1a" stroke="rgba(150,150,150,.3)" stroke-width="1.5"/>
+          <circle cx="148" cy="238" r="30" fill="#111"/><circle cx="148" cy="238" r="16" fill="#1a1a1a"/>
+          <g stroke="rgba(220,220,220,.5)" stroke-width="1.8"><line x1="148" y1="222" x2="148" y2="254"/><line x1="132" y1="238" x2="164" y2="238"/><line x1="137" y1="227" x2="159" y2="249"/><line x1="159" y1="227" x2="137" y2="249"/></g>
+          <circle cx="148" cy="238" r="7" fill="#c41e3a"/>
+          <circle cx="415" cy="238" r="44" fill="#1a1a1a" stroke="rgba(150,150,150,.3)" stroke-width="1.5"/>
+          <circle cx="415" cy="238" r="30" fill="#111"/><circle cx="415" cy="238" r="16" fill="#1a1a1a"/>
+          <g stroke="rgba(220,220,220,.5)" stroke-width="1.8"><line x1="415" y1="222" x2="415" y2="254"/><line x1="399" y1="238" x2="431" y2="238"/><line x1="404" y1="227" x2="426" y2="249"/><line x1="426" y1="227" x2="404" y2="249"/></g>
+          <circle cx="415" cy="238" r="7" fill="#c41e3a"/>
+        </svg>
+      </div>
+      <div class="mp-info">
+        <p class="mp-series">M Series</p>
+        <h3 class="mp-name">BMW M4</h3>
+        <div class="mp-specs">
+          <div><div class="sp-val">3.9<span class="sp-u">s</span></div><p class="sp-lbl">0–100 km/h</p></div>
+          <div><div class="sp-val">530<span class="sp-u">hp</span></div><p class="sp-lbl">Power</p></div>
+        </div>
+        <a href="models.html" class="mp-link">Discover M4 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+      </div>
+    </div>
+    <!-- X5 -->
+    <div class="mp-card reveal rd1">
+      <div class="mp-img">
+        <svg viewBox="0 0 560 320" xmlns="http://www.w3.org/2000/svg">
+          <rect width="560" height="320" fill="#e8e8e8"/>
+          <ellipse cx="280" cy="295" rx="230" ry="13" fill="rgba(0,0,0,.1)"/>
+          <path d="M45 240C45 240 85 175 160 158C210 146 310 138 380 138C455 138 515 152 540 172L552 240Z" fill="#2d4a6e"/>
+          <path d="M160 158C180 128 250 108 340 103C415 100 470 115 510 135L515 160Z" fill="#233a5a"/>
+          <path d="M45 240L68 200C88 176 128 160 168 158L175 200Z" fill="#2d4a6e"/>
+          <path d="M168 158L345 103L370 103L368 158Z" fill="rgba(200,225,255,.3)" stroke="rgba(255,255,255,.4)" stroke-width="1"/>
+          <path d="M370 103L460 108L510 132L510 158L370 158Z" fill="rgba(200,225,255,.25)" stroke="rgba(255,255,255,.3)" stroke-width="1"/>
+          <rect x="76" y="196" width="25" height="26" rx="4" fill="#0d1d36" stroke="rgba(180,180,180,.4)" stroke-width=".8"/>
+          <rect x="106" y="196" width="25" height="26" rx="4" fill="#0d1d36" stroke="rgba(180,180,180,.4)" stroke-width=".8"/>
+          <path d="M50 200L76 194L76 220L50 224Z" fill="rgba(255,255,210,.9)"/>
+          <path d="M527 175L552 178L552 208L527 212Z" fill="rgba(200,30,30,.9)"/>
+          <circle cx="152" cy="260" r="48" fill="#1a1a1a" stroke="rgba(150,150,150,.25)" stroke-width="1.5"/>
+          <circle cx="152" cy="260" r="34" fill="#111"/><circle cx="152" cy="260" r="18" fill="#1a1a1a"/>
+          <g stroke="rgba(200,200,200,.45)" stroke-width="2"><line x1="152" y1="242" x2="152" y2="278"/><line x1="134" y1="260" x2="170" y2="260"/><line x1="139" y1="247" x2="165" y2="273"/><line x1="165" y1="247" x2="139" y2="273"/></g>
+          <circle cx="152" cy="260" r="8" fill="#2d4a6e"/>
+          <circle cx="425" cy="260" r="48" fill="#1a1a1a" stroke="rgba(150,150,150,.25)" stroke-width="1.5"/>
+          <circle cx="425" cy="260" r="34" fill="#111"/><circle cx="425" cy="260" r="18" fill="#1a1a1a"/>
+          <g stroke="rgba(200,200,200,.45)" stroke-width="2"><line x1="425" y1="242" x2="425" y2="278"/><line x1="407" y1="260" x2="443" y2="260"/><line x1="412" y1="247" x2="438" y2="273"/><line x1="438" y1="247" x2="412" y2="273"/></g>
+          <circle cx="425" cy="260" r="8" fill="#2d4a6e"/>
+        </svg>
+      </div>
+      <div class="mp-info">
+        <p class="mp-series">X Series</p>
+        <h3 class="mp-name">BMW X5</h3>
+        <div class="mp-specs">
+          <div><div class="sp-val">5.3<span class="sp-u">s</span></div><p class="sp-lbl">0–100 km/h</p></div>
+          <div><div class="sp-val">340<span class="sp-u">hp</span></div><p class="sp-lbl">Power</p></div>
+        </div>
+        <a href="models.html" class="mp-link">Discover X5 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+      </div>
+    </div>
+    <!-- i7 -->
+    <div class="mp-card reveal rd2">
+      <div class="mp-img">
+        <svg viewBox="0 0 560 320" xmlns="http://www.w3.org/2000/svg">
+          <rect width="560" height="320" fill="#e5e8ec"/>
+          <ellipse cx="280" cy="298" rx="230" ry="12" fill="rgba(0,0,0,.1)"/>
+          <path d="M40 248C40 248 80 185 165 165C220 150 340 140 420 140C495 140 545 158 560 178L565 248Z" fill="#e8e0d8"/>
+          <path d="M168 165C198 130 280 108 370 104C440 100 500 115 540 140L540 165Z" fill="#d8d0c8"/>
+          <path d="M40 248L65 202C85 177 130 162 170 160L172 202Z" fill="#ddd5cd"/>
+          <path d="M200 162L375 104L450 104L440 162Z" fill="rgba(40,40,60,.7)" stroke="rgba(255,255,255,.2)" stroke-width=".5"/>
+          <path d="M440 104L530 118L540 140L440 162Z" fill="rgba(40,40,60,.65)" stroke="rgba(255,255,255,.15)" stroke-width=".5"/>
+          <path d="M68 198L140 192L140 228L68 234Z" fill="#c8c0b8" stroke="rgba(150,140,130,.4)" stroke-width=".5"/>
+          <circle cx="104" cy="213" r="14" fill="rgba(0,0,0,.7)" stroke="rgba(200,200,200,.4)" stroke-width=".5"/>
+          <circle cx="104" cy="213" r="9" fill="#1c69d4"/>
+          <line x1="104" y1="204" x2="104" y2="213" stroke="white" stroke-width="1.5"/>
+          <line x1="95" y1="213" x2="104" y2="213" stroke="white" stroke-width="1.5"/>
+          <line x1="46" y1="192" x2="130" y2="185" stroke="rgba(255,255,200,.5)" stroke-width="1.5" stroke-linecap="round"/>
+          <path d="M46 194L65 190L65 220L46 224Z" fill="rgba(255,255,220,.9)"/>
+          <path d="M534 180L558 183L558 216L534 220Z" fill="rgba(200,20,20,.85)"/>
+          <line x1="300" y1="208" x2="534" y2="208" stroke="rgba(200,20,20,.35)" stroke-width="1.5"/>
+          <circle cx="158" cy="266" r="50" fill="#181818" stroke="rgba(160,160,160,.2)" stroke-width="1.5"/>
+          <circle cx="158" cy="266" r="36" fill="#101010"/><circle cx="158" cy="266" r="19" fill="#181818"/>
+          <g stroke="rgba(210,210,210,.4)" stroke-width="1.8"><line x1="158" y1="247" x2="158" y2="285"/><line x1="139" y1="266" x2="177" y2="266"/><line x1="145" y1="253" x2="171" y2="279"/><line x1="171" y1="253" x2="145" y2="279"/></g>
+          <circle cx="158" cy="266" r="8" fill="rgba(28,105,212,.9)"/>
+          <circle cx="432" cy="266" r="50" fill="#181818" stroke="rgba(160,160,160,.2)" stroke-width="1.5"/>
+          <circle cx="432" cy="266" r="36" fill="#101010"/><circle cx="432" cy="266" r="19" fill="#181818"/>
+          <g stroke="rgba(210,210,210,.4)" stroke-width="1.8"><line x1="432" y1="247" x2="432" y2="285"/><line x1="413" y1="266" x2="451" y2="266"/><line x1="419" y1="253" x2="445" y2="279"/><line x1="445" y1="253" x2="419" y2="279"/></g>
+          <circle cx="432" cy="266" r="8" fill="rgba(28,105,212,.9)"/>
+        </svg>
+      </div>
+      <div class="mp-info">
+        <p class="mp-series">i Series · Electric</p>
+        <h3 class="mp-name">BMW i7</h3>
+        <div class="mp-specs">
+          <div><div class="sp-val">4.7<span class="sp-u">s</span></div><p class="sp-lbl">0–100 km/h</p></div>
+          <div><div class="sp-val">625<span class="sp-u">km</span></div><p class="sp-lbl">Range</p></div>
+        </div>
+        <a href="models.html" class="mp-link">Discover i7 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+      </div>
+    </div>
+  </div>
+  <div class="mp-footer"><a href="models.html" class="view-all-btn reveal">View All Models &nbsp;→</a></div>
+</section>
+
+<!-- STATS -->
+<div id="stats">
+  <div class="st-item reveal"><div class="st-num"><span class="ctr" data-t="110">0</span><span class="st-unit">+</span></div><div class="st-div"></div><p class="st-lbl">Years of Excellence</p></div>
+  <div class="st-item reveal rd1"><div class="st-num"><span class="ctr" data-t="2.5">0</span><span class="st-unit">M</span></div><div class="st-div"></div><p class="st-lbl">Cars Sold Annually</p></div>
+  <div class="st-item reveal rd2"><div class="st-num"><span class="ctr" data-t="140">0</span><span class="st-unit">+</span></div><div class="st-div"></div><p class="st-lbl">Countries Worldwide</p></div>
+  <div class="st-item reveal rd3"><div class="st-num"><span class="ctr" data-t="30">0</span><span class="st-unit">+</span></div><div class="st-div"></div><p class="st-lbl">Electric Models</p></div>
+</div>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="srv-hd">
+    <p class="sec-label reveal">Your BMW Journey</p>
+    <h2 class="sec-title reveal rd1">Beyond the Drive.</h2>
+    <p class="sec-sub reveal rd2">Every ownership experience crafted with the same precision as our vehicles.</p>
+  </div>
+  <div class="srv-grid">
+    <div class="srv-card reveal">
+      <div class="srv-bg"></div><div class="srv-ov"></div>
+      <div class="srv-icon"><svg viewBox="0 0 32 32"><rect x="4" y="8" width="24" height="18" rx="2"/><line x1="4" y1="14" x2="28" y2="14"/><circle cx="16" cy="21" r="2"/></svg></div>
+      <div class="srv-body"><p class="srv-num">01 / Configure</p><h3 class="srv-title">Build Your Own</h3><p class="srv-desc">Design your perfect BMW from thousands of combinations. Your vision, precisely engineered.</p><a href="models.html" class="srv-btn">Start Configuring <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a></div>
+    </div>
+    <div class="srv-card reveal rd1">
+      <div class="srv-bg"></div><div class="srv-ov"></div>
+      <div class="srv-icon"><svg viewBox="0 0 32 32"><circle cx="16" cy="13" r="5"/><path d="M9 27a7 7 0 0114 0"/></svg></div>
+      <div class="srv-body"><p class="srv-num">02 / Dealer</p><h3 class="srv-title">Find a Dealer</h3><p class="srv-desc">Locate your nearest authorized BMW dealer. Expert guidance, premium experience guaranteed.</p><a href="contact.html" class="srv-btn">Locate Now <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a></div>
+    </div>
+    <div class="srv-card reveal rd2">
+      <div class="srv-bg"></div><div class="srv-ov"></div>
+      <div class="srv-icon"><svg viewBox="0 0 32 32"><path d="M4 20C4 20 8 14 16 14C24 14 28 20 28 20"/><circle cx="9" cy="22" r="3"/><circle cx="23" cy="22" r="3"/><path d="M12 22H20"/></svg></div>
+      <div class="srv-body"><p class="srv-num">03 / Drive</p><h3 class="srv-title">Test Drive</h3><p class="srv-desc">Feel the thrill firsthand. Book a test drive and understand why BMW is the ultimate machine.</p><a href="contact.html" class="srv-btn">Book a Drive <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a></div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<div id="cta-banner">
+  <div class="cta-text"><h2>Stay in the Fast Lane.</h2><p>Be the first to discover new models, exclusive offers, and BMW events worldwide.</p></div>
+  <div class="cta-form"><input type="email" class="cta-input" placeholder="Enter your email address"><button class="cta-submit" id="csub">Subscribe Now</button></div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="ft-top">
+    <div class="ft-brand">
+      <svg viewBox="0 0 130 42" fill="none" height="38" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="21" cy="21" r="19.5" stroke="rgba(255,255,255,.3)" stroke-width="1.5" fill="none"/>
+        <path d="M21 7A14 14 0 0135 21L21 21Z" fill="#1c69d4" opacity=".85"/>
+        <path d="M21 35A14 14 0 017 21L21 21Z" fill="#1c69d4" opacity=".85"/>
+        <path d="M21 7A14 14 0 007 21L21 21Z" fill="white" opacity=".85"/>
+        <path d="M21 35A14 14 0 0035 21L21 21Z" fill="white" opacity=".85"/>
+        <text x="48" y="17" font-family="'Barlow Condensed',sans-serif" font-size="15" font-weight="800" letter-spacing="2" fill="white">BMW</text>
+        <text x="48" y="31" font-family="'Barlow',sans-serif" font-size="8" font-weight="300" letter-spacing="3.5" fill="rgba(255,255,255,.4)">SHEER DRIVING</text>
+      </svg>
+      <p>The world's leading manufacturer of premium automobiles and financial services — since 1916.</p>
+      <div class="social-links">
+        <a href="#" class="soc-link"><svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></a>
+        <a href="#" class="soc-link"><svg viewBox="0 0 24 24"><path d="M4 4l16 16M4 20L20 4"/></svg></a>
+        <a href="#" class="soc-link"><svg viewBox="0 0 24 24"><path d="M22.54 6.42a2.78 2.78 0 00-1.95-1.95C18.88 4 12 4 12 4s-6.88 0-8.59.47a2.78 2.78 0 00-1.95 1.95A29 29 0 001 12a29 29 0 00.46 5.58 2.78 2.78 0 001.95 1.95C5.12 20 12 20 12 20s6.88 0 8.59-.47a2.78 2.78 0 001.95-1.95A29 29 0 0023 12a29 29 0 00-.46-5.58z"/><polygon points="9.75 15.02 15.5 12 9.75 8.98 9.75 15.02"/></svg></a>
+        <a href="#" class="soc-link"><svg viewBox="0 0 24 24"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg></a>
+      </div>
+    </div>
+    <div class="ft-col"><h5>Models</h5><ul><li><a href="models.html">3 Series</a></li><li><a href="models.html">5 Series</a></li><li><a href="models.html">7 Series</a></li><li><a href="models.html">X Models</a></li><li><a href="models.html">M Models</a></li><li><a href="models.html">i Models</a></li></ul></div>
+    <div class="ft-col"><h5>Services</h5><ul><li><a href="#">BMW Financial</a></li><li><a href="#">ConnectedDrive</a></li><li><a href="#">BMW Charging</a></li><li><a href="#">Service & Parts</a></li><li><a href="#">My BMW App</a></li></ul></div>
+    <div class="ft-col"><h5>Company</h5><ul><li><a href="#">About BMW Group</a></li><li><a href="#">Sustainability</a></li><li><a href="#">Careers</a></li><li><a href="#">Press & Media</a></li><li><a href="contact.html">Contact</a></li></ul></div>
+  </div>
+  <div class="ft-bot">
+    <p>© 2025 BMW AG. All Rights Reserved.</p>
+    <div class="ft-legal"><a href="#">Legal</a><a href="#">Privacy</a><a href="#">Cookies</a><a href="#">Accessibility</a></div>
+  </div>
+</footer>
+
+<script>
+const nav=document.getElementById('nav');
+window.addEventListener('scroll',()=>nav.classList.toggle('scrolled',scrollY>80),{passive:true});
+// nav logo color fix
+function fixLogo(){const sc=nav.classList.contains('scrolled');document.querySelectorAll('.nt').forEach(e=>e.setAttribute('fill',sc?'#000':'white'));document.querySelectorAll('.nl').forEach(e=>e.setAttribute('stroke',sc?'rgba(0,0,0,.3)':'white'))}
+window.addEventListener('scroll',fixLogo,{passive:true});
+const hbtn=document.getElementById('hbtn'),mm=document.getElementById('mmenu');let mo=false;
+hbtn.addEventListener('click',()=>{mo=!mo;mm.classList.toggle('open',mo)});
+document.querySelectorAll('.mob').forEach(l=>l.addEventListener('click',()=>{mo=false;mm.classList.remove('open')}));
+const ro=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible')}),{threshold:.15,rootMargin:'0px 0px -40px 0px'});
+document.querySelectorAll('.reveal').forEach(e=>ro.observe(e));
+const co=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){const el=e.target,t=parseFloat(el.dataset.t),dec=t%1!==0,dur=2000,s=performance.now();(function u(n){const p=Math.min((n-s)/dur,1),v=t*(1-Math.pow(1-p,3));el.textContent=dec?v.toFixed(1):Math.floor(v);if(p<1)requestAnimationFrame(u)})(s);co.unobserve(el)}}),{threshold:.5});
+document.querySelectorAll('.ctr').forEach(e=>co.observe(e));
+document.getElementById('csub').addEventListener('click',function(){const i=document.querySelector('.cta-input');if(i.value&&i.value.includes('@')){this.textContent='✓ Subscribed!';i.value='';setTimeout(()=>this.textContent='Subscribe Now',3000)}else{i.style.borderColor='rgba(255,100,100,.8)';i.placeholder='Valid email required';setTimeout(()=>{i.style.borderColor='';i.placeholder='Enter your email address'},2500)}});
+</script>
+</body>
+</html>

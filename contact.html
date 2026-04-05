@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BMW Contact — Book a Test Drive</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:ital,wght@0,300;0,400;0,500;0,600;0,700&family=Barlow+Condensed:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--white:#ffffff;--black:#000000;--gray-light:#f6f6f6;--gray-mid:#e0e0e0;--gray-dark:#767676;--blue:#1c69d4;--blue-lt:#4a90d9;--transition:.35s cubic-bezier(.4,0,.2,1);--font:'Barlow','Helvetica Neue',Helvetica,sans-serif;--font-c:'Barlow Condensed','Helvetica Neue',Helvetica,sans-serif;--nav:72px}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{font-size:16px}body{font-family:var(--font);color:var(--black);background:var(--white);overflow-x:hidden}
+::-webkit-scrollbar{width:5px}::-webkit-scrollbar-track{background:var(--gray-light)}::-webkit-scrollbar-thumb{background:var(--black)}
+/* NAV */
+#nav{position:fixed;top:0;left:0;right:0;z-index:1000;height:var(--nav);display:flex;align-items:center;justify-content:space-between;padding:0 clamp(20px,5vw,60px);background:rgba(255,255,255,.97);border-bottom:1px solid var(--gray-mid);box-shadow:0 2px 24px rgba(0,0,0,.07)}
+.nav-logo{display:flex;align-items:center;text-decoration:none}
+.nav-logo svg{height:38px;width:auto}
+.nav-links{display:flex;gap:32px;list-style:none}
+.nav-links a{text-decoration:none;font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--black);position:relative;padding-bottom:4px;transition:color var(--transition)}
+.nav-links a::after{content:'';position:absolute;bottom:0;left:0;width:0;height:1.5px;background:currentColor;transition:width var(--transition)}
+.nav-links a:hover::after,.nav-links a.active::after{width:100%}
+.nav-links a.active{color:var(--blue)}
+.btn-nav{font-family:var(--font);font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding:10px 24px;border:1.5px solid var(--black);background:transparent;color:var(--black);cursor:pointer;transition:all var(--transition)}
+.btn-nav:hover{background:var(--black);color:var(--white)}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:8px;background:none;border:none}
+.hamburger span{display:block;width:26px;height:1.5px;background:var(--black)}
+.mobile-menu{position:fixed;top:var(--nav);left:0;right:0;background:var(--white);z-index:999;padding:32px clamp(24px,8vw,60px);transform:translateY(-110%);transition:transform .4s cubic-bezier(.4,0,.2,1);box-shadow:0 20px 60px rgba(0,0,0,.15)}
+.mobile-menu.open{transform:translateY(0)}
+.mobile-menu ul{list-style:none}
+.mobile-menu ul li{border-bottom:1px solid var(--gray-mid)}
+.mobile-menu ul a{display:block;padding:18px 0;font-family:var(--font-c);font-size:24px;font-weight:700;text-transform:uppercase;text-decoration:none;color:var(--black);transition:color var(--transition)}
+.mobile-menu ul a:hover,.mobile-menu ul a.active{color:var(--blue)}
+/* PAGE HERO */
+.page-hero{background:var(--black);padding:calc(var(--nav) + 80px) clamp(24px,8vw,120px) 80px;position:relative;overflow:hidden;display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
+.page-hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 30% 50%,rgba(28,105,212,.2) 0%,transparent 55%)}
+.ph-content{position:relative;z-index:1}
+.ph-label{font-family:var(--font-c);font-size:11px;font-weight:700;letter-spacing:.3em;text-transform:uppercase;color:var(--blue-lt);margin-bottom:16px}
+.ph-title{font-family:var(--font-c);font-size:clamp(48px,6vw,88px);font-weight:800;line-height:.92;color:var(--white);text-transform:uppercase;letter-spacing:-.01em;margin-bottom:20px}
+.ph-title em{color:var(--blue-lt);font-style:italic}
+.ph-sub{font-size:15px;font-weight:300;color:rgba(255,255,255,.58);line-height:1.7}
+.ph-visual{position:relative;z-index:1;display:flex;align-items:center;justify-content:center}
+.ph-visual svg{width:100%;max-width:420px;opacity:.85}
+/* CONTACT LAYOUT */
+.contact-layout{display:grid;grid-template-columns:1fr 1.4fr;min-height:600px}
+/* LEFT INFO PANEL */
+.contact-info{background:var(--gray-light);padding:clamp(48px,7vw,100px) clamp(36px,5vw,72px)}
+.ci-section{margin-bottom:48px;padding-bottom:40px;border-bottom:1px solid var(--gray-mid)}
+.ci-section:last-child{border-bottom:none;margin-bottom:0;padding-bottom:0}
+.ci-label{font-family:var(--font-c);font-size:10px;font-weight:700;letter-spacing:.28em;text-transform:uppercase;color:var(--blue);margin-bottom:14px}
+.ci-title{font-family:var(--font-c);font-size:clamp(22px,2.5vw,30px);font-weight:800;text-transform:uppercase;margin-bottom:14px;line-height:1.05}
+.ci-text{font-size:14px;font-weight:300;color:var(--gray-dark);line-height:1.7}
+.ci-items{display:flex;flex-direction:column;gap:16px;margin-top:20px}
+.ci-item{display:flex;align-items:flex-start;gap:14px}
+.ci-icon{width:40px;height:40px;flex-shrink:0;background:var(--white);border:1px solid var(--gray-mid);display:flex;align-items:center;justify-content:center;transition:all var(--transition)}
+.ci-item:hover .ci-icon{background:var(--blue);border-color:var(--blue)}
+.ci-icon svg{width:18px;height:18px}
+.ci-icon svg path,.ci-icon svg circle,.ci-icon svg line{stroke:var(--black);fill:none;stroke-width:1.5;transition:stroke var(--transition)}
+.ci-item:hover .ci-icon svg path,.ci-item:hover .ci-icon svg circle,.ci-item:hover .ci-icon svg line{stroke:white}
+.ci-item-body strong{display:block;font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;margin-bottom:2px}
+.ci-item-body span{font-size:13px;color:var(--gray-dark);font-weight:300}
+.hours-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px 20px;margin-top:16px}
+.hg-row{display:contents}
+.hg-day{font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--black)}
+.hg-time{font-size:12px;color:var(--gray-dark);font-weight:300}
+/* RIGHT FORM */
+.contact-form-wrap{background:var(--white);padding:clamp(48px,7vw,100px) clamp(36px,5vw,72px)}
+.form-title{font-family:var(--font-c);font-size:clamp(28px,3vw,40px);font-weight:800;text-transform:uppercase;margin-bottom:8px}
+.form-sub{font-size:14px;color:var(--gray-dark);font-weight:300;margin-bottom:36px;line-height:1.6}
+/* FORM TABS */
+.form-tabs{display:flex;gap:0;margin-bottom:32px;border-bottom:1px solid var(--gray-mid)}
+.ftab{font-family:var(--font);font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:12px 24px;background:none;border:none;border-bottom:2px solid transparent;cursor:pointer;color:var(--gray-dark);transition:all var(--transition);margin-bottom:-1px}
+.ftab:hover{color:var(--black)}
+.ftab.active{color:var(--blue);border-bottom-color:var(--blue)}
+/* FORM */
+.contact-form{display:none}
+.contact-form.active{display:block}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px}
+.form-group{margin-bottom:16px}
+.form-group label{display:block;font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--black);margin-bottom:8px}
+.form-group input,.form-group select,.form-group textarea{width:100%;font-family:var(--font);font-size:14px;font-weight:300;padding:14px 18px;border:1.5px solid var(--gray-mid);background:var(--white);color:var(--black);outline:none;transition:border-color var(--transition);-webkit-appearance:none;appearance:none}
+.form-group select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23333' stroke-width='1.5' fill='none'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 16px center;padding-right:40px;cursor:pointer}
+.form-group input:focus,.form-group select:focus,.form-group textarea:focus{border-color:var(--blue)}
+.form-group textarea{resize:vertical;min-height:120px}
+.form-group input::placeholder,.form-group textarea::placeholder{color:rgba(0,0,0,.3)}
+/* Car selector */
+.car-select-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:8px}
+.car-opt{border:1.5px solid var(--gray-mid);padding:12px;cursor:pointer;text-align:center;transition:all var(--transition)}
+.car-opt:hover{border-color:var(--black)}
+.car-opt.selected{border-color:var(--blue);background:rgba(28,105,212,.05)}
+.car-opt-name{font-family:var(--font-c);font-size:14px;font-weight:700;text-transform:uppercase}
+.car-opt-type{font-size:10px;color:var(--gray-dark);font-weight:400;margin-top:2px}
+/* Date picker row */
+.date-row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+/* Checkbox */
+.check-group{display:flex;align-items:flex-start;gap:12px;margin-top:8px}
+.check-group input[type="checkbox"]{width:18px;height:18px;border:1.5px solid var(--gray-mid);-webkit-appearance:none;appearance:none;background:var(--white);cursor:pointer;flex-shrink:0;margin-top:2px;position:relative;transition:all var(--transition)}
+.check-group input[type="checkbox"]:checked{background:var(--blue);border-color:var(--blue)}
+.check-group input[type="checkbox"]:checked::after{content:'✓';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);color:white;font-size:11px;font-weight:700}
+.check-group label{font-size:13px;font-weight:300;color:var(--gray-dark);line-height:1.5;cursor:pointer}
+/* Submit */
+.form-submit{width:100%;font-family:var(--font);font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;padding:18px;background:var(--black);color:var(--white);border:none;cursor:pointer;transition:all var(--transition);margin-top:24px;position:relative;overflow:hidden}
+.form-submit::before{content:'';position:absolute;inset:0;background:var(--blue);transform:scaleX(0);transform-origin:left;transition:transform var(--transition)}
+.form-submit:hover::before{transform:scaleX(1)}
+.form-submit span{position:relative;z-index:1}
+/* Success Message */
+.form-success{display:none;text-align:center;padding:48px 24px}
+.form-success.show{display:block}
+.success-icon{width:64px;height:64px;background:var(--blue);border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 24px;animation:popIn .5s cubic-bezier(.36,.07,.19,.97)}
+@keyframes popIn{from{transform:scale(0);opacity:0}to{transform:scale(1);opacity:1}}
+.success-icon svg{width:28px;height:28px}
+.success-icon svg path{stroke:white;fill:none;stroke-width:2.5}
+.form-success h3{font-family:var(--font-c);font-size:32px;font-weight:800;text-transform:uppercase;margin-bottom:10px}
+.form-success p{font-size:14px;color:var(--gray-dark);font-weight:300;line-height:1.6;margin-bottom:24px}
+.btn-back{font-family:var(--font);font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;padding:14px 32px;background:var(--black);color:var(--white);border:none;cursor:pointer;transition:all var(--transition)}
+.btn-back:hover{background:var(--blue)}
+/* MAP PLACEHOLDER */
+.map-section{background:var(--black);position:relative;overflow:hidden;height:440px;display:flex;align-items:center;justify-content:center}
+.map-bg{position:absolute;inset:0;opacity:.5}
+.map-overlay{position:relative;z-index:1;text-align:center}
+.map-overlay h3{font-family:var(--font-c);font-size:clamp(32px,4vw,54px);font-weight:800;text-transform:uppercase;color:var(--white);margin-bottom:12px}
+.map-overlay p{font-size:14px;color:rgba(255,255,255,.55);font-weight:300;margin-bottom:28px}
+.map-pins{display:flex;justify-content:center;gap:32px;flex-wrap:wrap}
+.map-pin{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);padding:16px 24px;text-align:left;transition:all var(--transition);cursor:pointer}
+.map-pin:hover{background:rgba(28,105,212,.3);border-color:var(--blue)}
+.map-pin strong{display:block;font-size:14px;font-weight:700;color:var(--white);margin-bottom:4px}
+.map-pin span{font-size:12px;color:rgba(255,255,255,.45);font-weight:300}
+/* FAQ */
+.faq-section{padding:clamp(60px,7vw,100px) clamp(24px,8vw,120px);background:var(--gray-light)}
+.faq-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(40px,6vw,80px);align-items:start;margin-top:48px}
+.faq-list{display:flex;flex-direction:column;gap:0}
+.faq-item{border-bottom:1px solid var(--gray-mid)}
+.faq-q{width:100%;background:none;border:none;text-align:left;padding:20px 0;display:flex;justify-content:space-between;align-items:center;cursor:pointer;gap:16px}
+.faq-q span{font-size:15px;font-weight:600;color:var(--black)}
+.faq-q svg{width:18px;height:18px;flex-shrink:0;transition:transform var(--transition)}
+.faq-q svg path{stroke:var(--black);fill:none;stroke-width:1.5}
+.faq-item.open .faq-q svg{transform:rotate(45deg)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .4s cubic-bezier(.4,0,.2,1)}
+.faq-item.open .faq-a{max-height:200px}
+.faq-a p{font-size:14px;font-weight:300;color:var(--gray-dark);line-height:1.7;padding-bottom:20px}
+.faq-cta{background:var(--black);padding:clamp(36px,5vw,60px);display:flex;flex-direction:column;justify-content:space-between;height:100%;min-height:320px}
+.faq-cta h3{font-family:var(--font-c);font-size:32px;font-weight:800;text-transform:uppercase;color:var(--white);line-height:1.05;margin-bottom:14px}
+.faq-cta p{font-size:14px;color:rgba(255,255,255,.55);font-weight:300;line-height:1.7;margin-bottom:24px}
+.faq-cta a{display:inline-flex;align-items:center;gap:10px;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--white);text-decoration:none;border:1.5px solid rgba(255,255,255,.35);padding:14px 28px;transition:all var(--transition)}
+.faq-cta a:hover{background:var(--blue);border-color:var(--blue)}
+/* FOOTER */
+footer{background:var(--black);color:rgba(255,255,255,.85)}
+.ft-top{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:48px;padding:72px clamp(24px,8vw,120px) 56px;border-bottom:1px solid rgba(255,255,255,.07)}
+.ft-brand p{font-size:13px;font-weight:300;color:rgba(255,255,255,.4);line-height:1.7;max-width:260px;margin:20px 0 28px}
+.social-links{display:flex;gap:10px}
+.soc-link{width:36px;height:36px;border:1px solid rgba(255,255,255,.13);display:flex;align-items:center;justify-content:center;text-decoration:none;transition:all var(--transition)}
+.soc-link:hover{background:var(--blue);border-color:var(--blue)}
+.soc-link svg{width:15px;height:15px}
+.soc-link svg path{stroke:rgba(255,255,255,.65);fill:none;stroke-width:1.5}
+.ft-col h5{font-family:var(--font-c);font-size:11px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--white);margin-bottom:22px}
+.ft-col ul{list-style:none;display:flex;flex-direction:column;gap:11px}
+.ft-col ul a{text-decoration:none;font-size:13px;font-weight:300;color:rgba(255,255,255,.4);transition:color var(--transition)}
+.ft-col ul a:hover{color:var(--white)}
+.ft-bot{display:flex;align-items:center;justify-content:space-between;padding:22px clamp(24px,8vw,120px);gap:20px;flex-wrap:wrap}
+.ft-bot p{font-size:11px;color:rgba(255,255,255,.22);font-weight:300}
+.ft-legal{display:flex;gap:22px}
+.ft-legal a{font-size:11px;color:rgba(255,255,255,.28);text-decoration:none;transition:color var(--transition)}
+.ft-legal a:hover{color:rgba(255,255,255,.65)}
+/* SEC COMMONS */
+.sec-label{font-family:var(--font-c);font-size:11px;font-weight:700;letter-spacing:.3em;text-transform:uppercase;color:var(--blue);margin-bottom:14px}
+.sec-title{font-family:var(--font-c);font-size:clamp(38px,4.8vw,62px);font-weight:800;line-height:.95;text-transform:uppercase}
+/* REVEAL */
+.reveal{opacity:0;transform:translateY(32px);transition:opacity .8s cubic-bezier(.4,0,.2,1),transform .8s cubic-bezier(.4,0,.2,1)}
+.reveal.visible{opacity:1;transform:translateY(0)}
+.rd1{transition-delay:.15s}.rd2{transition-delay:.3s}
+/* RESPONSIVE */
+@media(max-width:1024px){.contact-layout{grid-template-columns:1fr}.page-hero{grid-template-columns:1fr}.ph-visual{display:none}.ft-top{grid-template-columns:1fr 1fr;gap:36px}.faq-grid{grid-template-columns:1fr}}
+@media(max-width:768px){.nav-links,.btn-nav{display:none}.hamburger{display:flex}.form-row{grid-template-columns:1fr}.car-select-grid{grid-template-columns:repeat(2,1fr)}.ft-top{grid-template-columns:1fr}.map-pins{flex-direction:column;align-items:center}}
+</style>
+</head>
+<body>
+
+<nav id="nav">
+  <a href="index.html" class="nav-logo">
+    <svg viewBox="0 0 130 42" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="21" cy="21" r="19.5" stroke="rgba(0,0,0,.2)" stroke-width="1.5" fill="none"/>
+      <path d="M21 7A14 14 0 0135 21L21 21Z" fill="#1c69d4" opacity=".9"/>
+      <path d="M21 35A14 14 0 017 21L21 21Z" fill="#1c69d4" opacity=".9"/>
+      <path d="M21 7A14 14 0 007 21L21 21Z" fill="#111" opacity=".9"/>
+      <path d="M21 35A14 14 0 0035 21L21 21Z" fill="#111" opacity=".9"/>
+      <text x="48" y="17" font-family="'Barlow Condensed',sans-serif" font-size="15" font-weight="800" letter-spacing="2" fill="black">BMW</text>
+      <text x="48" y="31" font-family="'Barlow',sans-serif" font-size="8" font-weight="300" letter-spacing="3.5" fill="rgba(0,0,0,.45)">SHEER DRIVING</text>
+    </svg>
+  </a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="models.html">Models</a></li>
+    <li><a href="contact.html" class="active">Contact</a></li>
+  </ul>
+  <button class="btn-nav" onclick="document.getElementById('form-section').scrollIntoView({behavior:'smooth'})">Book Test Drive</button>
+  <button class="hamburger" id="hbtn"><span></span><span></span><span></span></button>
+</nav>
+<div class="mobile-menu" id="mmenu">
+  <ul>
+    <li><a href="index.html" class="mob">Home</a></li>
+    <li><a href="models.html" class="mob">Models</a></li>
+    <li><a href="contact.html" class="mob active">Contact</a></li>
+  </ul>
+</div>
+
+<!-- PAGE HERO -->
+<div class="page-hero">
+  <div class="ph-content">
+    <p class="ph-label">BMW Dealership Network · 2025</p>
+    <h1 class="ph-title">Get in<br><em>Touch.</em></h1>
+    <p class="ph-sub">Whether you're ready to order, need a test drive, or just have questions — our BMW specialists are here for you every step of the way.</p>
+  </div>
+  <div class="ph-visual">
+    <svg viewBox="0 0 400 300" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <!-- Stylized steering wheel / interface -->
+      <circle cx="200" cy="150" r="130" stroke="rgba(28,105,212,.25)" stroke-width="1.5" fill="none" stroke-dasharray="6 4"/>
+      <circle cx="200" cy="150" r="100" stroke="rgba(28,105,212,.4)" stroke-width="2" fill="none"/>
+      <circle cx="200" cy="150" r="65" stroke="rgba(28,105,212,.3)" stroke-width="1" fill="none" stroke-dasharray="3 6"/>
+      <circle cx="200" cy="150" r="32" fill="rgba(28,105,212,.08)" stroke="rgba(28,105,212,.5)" stroke-width="2"/>
+      <!-- BMW center -->
+      <circle cx="200" cy="150" r="22" fill="#0a0a0a"/>
+      <path d="M200 128A22 22 0 01222 150L200 150Z" fill="#1c69d4" opacity=".9"/>
+      <path d="M200 172A22 22 0 01178 150L200 150Z" fill="#1c69d4" opacity=".9"/>
+      <path d="M200 128A22 22 0 00178 150L200 150Z" fill="white" opacity=".9"/>
+      <path d="M200 172A22 22 0 00222 150L200 150Z" fill="white" opacity=".9"/>
+      <circle cx="200" cy="150" r="22" fill="none" stroke="rgba(200,200,200,.4)" stroke-width="1"/>
+      <!-- Spokes -->
+      <line x1="200" y1="118" x2="200" y2="85" stroke="rgba(28,105,212,.5)" stroke-width="2.5" stroke-linecap="round"/>
+      <line x1="228" y1="169" x2="255" y2="185" stroke="rgba(28,105,212,.4)" stroke-width="2" stroke-linecap="round"/>
+      <line x1="172" y1="169" x2="145" y2="185" stroke="rgba(28,105,212,.4)" stroke-width="2" stroke-linecap="round"/>
+      <!-- Ring grip marks -->
+      <g stroke="rgba(255,255,255,.2)" stroke-width="3" stroke-linecap="round">
+        <path d="M200 50 A100 100 0 0 1 286 100"/>
+        <path d="M114 100 A100 100 0 0 1 200 50"/>
+        <path d="M260 222 A100 100 0 0 1 140 222"/>
+      </g>
+      <!-- Tick marks -->
+      <g stroke="rgba(28,105,212,.5)" stroke-width="1.5">
+        <line x1="200" y1="22" x2="200" y2="34"/>
+        <line x1="200" y1="266" x2="200" y2="278"/>
+        <line x1="72" y1="150" x2="84" y2="150"/>
+        <line x1="316" y1="150" x2="328" y2="150"/>
+      </g>
+      <!-- Floating badges -->
+      <rect x="286" y="52" width="80" height="36" fill="rgba(28,105,212,.15)" stroke="rgba(28,105,212,.4)" stroke-width="1"/>
+      <text x="290" y="66" font-family="'Barlow Condensed',sans-serif" font-size="9" font-weight="700" fill="rgba(28,105,212,.9)" letter-spacing="1">TEST DRIVE</text>
+      <text x="290" y="79" font-family="'Barlow',sans-serif" font-size="8" font-weight="300" fill="rgba(255,255,255,.5)">Book Today</text>
+      <rect x="34" y="208" width="80" height="36" fill="rgba(255,255,255,.06)" stroke="rgba(255,255,255,.15)" stroke-width="1"/>
+      <text x="38" y="222" font-family="'Barlow Condensed',sans-serif" font-size="9" font-weight="700" fill="rgba(255,255,255,.7)" letter-spacing="1">140+ DEALERS</text>
+      <text x="38" y="235" font-family="'Barlow',sans-serif" font-size="8" font-weight="300" fill="rgba(255,255,255,.4)">Worldwide</text>
+    </svg>
+  </div>
+</div>
+
+<!-- CONTACT LAYOUT -->
+<div id="form-section" class="contact-layout">
+  <!-- LEFT: INFO -->
+  <div class="contact-info">
+    <div class="ci-section reveal">
+      <p class="ci-label">Get in Touch</p>
+      <h2 class="ci-title">We're Here for You.</h2>
+      <p class="ci-text">Our dedicated BMW specialists are available to assist with all enquiries — from model selection to financing and service.</p>
+      <div class="ci-items">
+        <div class="ci-item">
+          <div class="ci-icon"><svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 6.81a20 20 0 01-3.07-8.72A2 2 0 012 0h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0120 14h2a2 2 0 012 2.92z"/></svg></div>
+          <div class="ci-item-body"><strong>Phone</strong><span>+1 (800) 831-1117</span></div>
+        </div>
+        <div class="ci-item">
+          <div class="ci-icon"><svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></div>
+          <div class="ci-item-body"><strong>Email</strong><span>contact@bmw.com</span></div>
+        </div>
+        <div class="ci-item">
+          <div class="ci-icon"><svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+          <div class="ci-item-body"><strong>Headquarters</strong><span>Petuelring 130, Munich, Germany</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="ci-section reveal rd1">
+      <p class="ci-label">Business Hours</p>
+      <h3 class="ci-title">When We're Open.</h3>
+      <div class="hours-grid">
+        <span class="hg-day">Monday–Friday</span><span class="hg-time">8:00 – 20:00</span>
+        <span class="hg-day">Saturday</span><span class="hg-time">9:00 – 18:00</span>
+        <span class="hg-day">Sunday</span><span class="hg-time">10:00 – 16:00</span>
+        <span class="hg-day">Holidays</span><span class="hg-time">Closed</span>
+      </div>
+    </div>
+    <div class="ci-section reveal rd2">
+      <p class="ci-label">Fast Connect</p>
+      <h3 class="ci-title">Quick Links.</h3>
+      <p class="ci-text">Navigate directly to what you need.</p>
+      <div class="ci-items" style="margin-top:16px">
+        <div class="ci-item" style="cursor:pointer" onclick="location.href='models.html'">
+          <div class="ci-icon"><svg viewBox="0 0 24 24"><path d="M4 20C4 20 8 14 16 14C24 14 28 20 28 20"/><circle cx="7" cy="21" r="2"/><circle cx="17" cy="21" r="2"/></svg></div>
+          <div class="ci-item-body"><strong>Browse Models</strong><span>Explore our full lineup</span></div>
+        </div>
+        <div class="ci-item" style="cursor:pointer" onclick="location.href='index.html'">
+          <div class="ci-icon"><svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9,22 9,12 15,12 15,22"/></svg></div>
+          <div class="ci-item-body"><strong>Back to Home</strong><span>Return to main page</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- RIGHT: FORM -->
+  <div class="contact-form-wrap">
+    <h2 class="form-title reveal">Send Us a Message.</h2>
+    <p class="form-sub reveal rd1">Fill in the form below and a BMW specialist will contact you within 24 hours.</p>
+
+    <div class="form-tabs reveal rd2">
+      <button class="ftab active" data-tab="test-drive">Test Drive</button>
+      <button class="ftab" data-tab="enquiry">General Enquiry</button>
+      <button class="ftab" data-tab="configure">Configure</button>
+    </div>
+
+    <!-- SUCCESS -->
+    <div class="form-success" id="formSuccess">
+      <div class="success-icon"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></div>
+      <h3>Request Received!</h3>
+      <p>Thank you for reaching out. A BMW specialist will contact you within 24 hours to confirm your appointment.</p>
+      <button class="btn-back" onclick="resetForm()">Send Another Request</button>
+    </div>
+
+    <!-- TEST DRIVE FORM -->
+    <div class="contact-form active" id="tab-test-drive">
+      <div class="form-group">
+        <label>Select Your Model</label>
+        <div class="car-select-grid">
+          <div class="car-opt" onclick="selectCar(this)"><div class="car-opt-name">BMW M4</div><div class="car-opt-type">M Series</div></div>
+          <div class="car-opt" onclick="selectCar(this)"><div class="car-opt-name">BMW X5</div><div class="car-opt-type">X Series</div></div>
+          <div class="car-opt" onclick="selectCar(this)"><div class="car-opt-name">BMW i7</div><div class="car-opt-type">Electric</div></div>
+          <div class="car-opt" onclick="selectCar(this)"><div class="car-opt-name">BMW M3</div><div class="car-opt-type">M Series</div></div>
+          <div class="car-opt" onclick="selectCar(this)"><div class="car-opt-name">BMW iX</div><div class="car-opt-type">Electric</div></div>
+          <div class="car-opt" onclick="selectCar(this)"><div class="car-opt-name">BMW 530i</div><div class="car-opt-type">5 Series</div></div>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group"><label>First Name</label><input type="text" placeholder="John"></div>
+        <div class="form-group"><label>Last Name</label><input type="text" placeholder="Doe"></div>
+      </div>
+      <div class="form-group"><label>Email Address</label><input type="email" placeholder="john@example.com"></div>
+      <div class="form-group"><label>Phone Number</label><input type="tel" placeholder="+1 (555) 000-0000"></div>
+      <div class="date-row">
+        <div class="form-group"><label>Preferred Date</label><input type="date"></div>
+        <div class="form-group"><label>Preferred Time</label>
+          <select>
+            <option value="">Select time</option>
+            <option>9:00 AM</option><option>10:00 AM</option><option>11:00 AM</option>
+            <option>12:00 PM</option><option>2:00 PM</option><option>3:00 PM</option><option>4:00 PM</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-group"><label>Nearest Dealership</label>
+        <select>
+          <option value="">Select a dealership</option>
+          <option>BMW Munich — Hauptniederlassung</option>
+          <option>BMW Berlin — Autohaus</option>
+          <option>BMW Hamburg — Central</option>
+          <option>BMW New York — Manhattan</option>
+          <option>BMW Los Angeles — Beverly Hills</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <div class="check-group">
+          <input type="checkbox" id="cb1" checked>
+          <label for="cb1">I agree to receive communications from BMW about this enquiry and future offers.</label>
+        </div>
+      </div>
+      <button class="form-submit" onclick="submitForm()"><span>Book Test Drive →</span></button>
+    </div>
+
+    <!-- GENERAL ENQUIRY FORM -->
+    <div class="contact-form" id="tab-enquiry">
+      <div class="form-row">
+        <div class="form-group"><label>First Name</label><input type="text" placeholder="John"></div>
+        <div class="form-group"><label>Last Name</label><input type="text" placeholder="Doe"></div>
+      </div>
+      <div class="form-group"><label>Email Address</label><input type="email" placeholder="john@example.com"></div>
+      <div class="form-group"><label>Phone Number</label><input type="tel" placeholder="+1 (555) 000-0000"></div>
+      <div class="form-group"><label>Subject</label>
+        <select>
+          <option value="">Select a topic</option>
+          <option>Model Information</option>
+          <option>Pricing & Finance</option>
+          <option>Service & Maintenance</option>
+          <option>Parts & Accessories</option>
+          <option>Warranty</option>
+          <option>Other</option>
+        </select>
+      </div>
+      <div class="form-group"><label>Your Message</label><textarea placeholder="How can we help you today?"></textarea></div>
+      <div class="form-group">
+        <div class="check-group">
+          <input type="checkbox" id="cb2" checked>
+          <label for="cb2">I consent to BMW processing my personal data to respond to this enquiry.</label>
+        </div>
+      </div>
+      <button class="form-submit" onclick="submitForm()"><span>Send Message →</span></button>
+    </div>
+
+    <!-- CONFIGURE FORM -->
+    <div class="contact-form" id="tab-configure">
+      <div class="form-group">
+        <label>Model Interest</label>
+        <select>
+          <option value="">Choose a model</option>
+          <option>BMW M4 Competition</option>
+          <option>BMW X5 xDrive40i</option>
+          <option>BMW i7 xDrive60</option>
+          <option>BMW M3 Competition</option>
+          <option>BMW iX xDrive50</option>
+          <option>BMW 530i Sedan</option>
+        </select>
+      </div>
+      <div class="form-row">
+        <div class="form-group"><label>First Name</label><input type="text" placeholder="John"></div>
+        <div class="form-group"><label>Last Name</label><input type="text" placeholder="Doe"></div>
+      </div>
+      <div class="form-group"><label>Email Address</label><input type="email" placeholder="john@example.com"></div>
+      <div class="form-group"><label>Exterior Color Preference</label>
+        <select>
+          <option value="">Select colour</option>
+          <option>Alpine White</option><option>Black Sapphire</option><option>Portimao Blue</option>
+          <option>Isle of Man Green</option><option>San Marino Blue</option><option>Other</option>
+        </select>
+      </div>
+      <div class="form-group"><label>Budget Range</label>
+        <select>
+          <option value="">Select range</option>
+          <option>€50,000 – €75,000</option><option>€75,000 – €100,000</option>
+          <option>€100,000 – €150,000</option><option>€150,000+</option>
+        </select>
+      </div>
+      <div class="form-group"><label>Additional Notes</label><textarea placeholder="Any specific requirements, optional extras, or questions?"></textarea></div>
+      <div class="form-group">
+        <div class="check-group">
+          <input type="checkbox" id="cb3" checked>
+          <label for="cb3">I'd like a BMW specialist to contact me with a personalised quote.</label>
+        </div>
+      </div>
+      <button class="form-submit" onclick="submitForm()"><span>Request Configuration →</span></button>
+    </div>
+  </div>
+</div>
+
+<!-- DEALERS MAP -->
+<div class="map-section">
+  <svg class="map-bg" viewBox="0 0 1200 440" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+    <!-- World map outline simplified -->
+    <g opacity=".15" fill="none" stroke="rgba(28,105,212,.6)" stroke-width="1">
+      <!-- Grid lines -->
+      <line x1="0" y1="110" x2="1200" y2="110"/><line x1="0" y1="220" x2="1200" y2="220"/><line x1="0" y1="330" x2="1200" y2="330"/>
+      <line x1="200" y1="0" x2="200" y2="440"/><line x1="400" y1="0" x2="400" y2="440"/><line x1="600" y1="0" x2="600" y2="440"/><line x1="800" y1="0" x2="800" y2="440"/><line x1="1000" y1="0" x2="1000" y2="440"/>
+    </g>
+    <!-- Continent blobs simplified -->
+    <g fill="rgba(28,105,212,.12)" stroke="rgba(28,105,212,.25)" stroke-width="1">
+      <!-- North America -->
+      <path d="M80 80 L280 70 L300 180 L260 240 L180 260 L100 220 L70 150 Z"/>
+      <!-- South America -->
+      <path d="M190 270 L260 260 L270 360 L230 410 L170 390 L160 320 Z"/>
+      <!-- Europe -->
+      <path d="M460 60 L570 55 L580 140 L530 160 L460 150 L440 100 Z"/>
+      <!-- Africa -->
+      <path d="M460 170 L560 165 L570 310 L510 360 L450 330 L440 250 Z"/>
+      <!-- Asia -->
+      <path d="M580 50 L900 45 L920 200 L820 250 L680 220 L590 180 Z"/>
+      <!-- Australia -->
+      <path d="M870 270 L1000 260 L1010 360 L930 380 L850 350 Z"/>
+    </g>
+    <!-- Dealer dots -->
+    <g fill="#1c69d4" opacity=".7">
+      <circle cx="200" cy="160" r="5"/><circle cx="240" cy="180" r="4"/><circle cx="175" cy="200" r="3"/>
+      <circle cx="500" cy="110" r="6"/><circle cx="520" cy="130" r="4"/><circle cx="480" cy="125" r="3"/>
+      <circle cx="650" cy="120" r="5"/><circle cx="700" cy="140" r="4"/><circle cx="760" cy="130" r="3"/>
+      <circle cx="920" cy="300" r="4"/><circle cx="950" cy="320" r="3"/>
+    </g>
+  </svg>
+  <div class="map-overlay">
+    <h3>Find a Dealership.</h3>
+    <p>Over 3,500 authorized BMW dealerships in 140+ countries worldwide.</p>
+    <div class="map-pins">
+      <div class="map-pin"><strong>🇩🇪 Munich, DE</strong><span>Hauptniederlassung BMW AG</span></div>
+      <div class="map-pin"><strong>🇺🇸 New York, US</strong><span>BMW of Manhattan</span></div>
+      <div class="map-pin"><strong>🇬🇧 London, UK</strong><span>BMW Park Lane</span></div>
+      <div class="map-pin"><strong>🇯🇵 Tokyo, JP</strong><span>BMW Tokyo Aoyama</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- FAQ -->
+<section class="faq-section">
+  <div>
+    <p class="sec-label reveal">Common Questions</p>
+    <h2 class="sec-title reveal rd1">We've Got<br>Answers.</h2>
+  </div>
+  <div class="faq-grid">
+    <div class="faq-list reveal rd2">
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)"><span>How long does a test drive take?</span><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
+        <div class="faq-a"><p>A standard BMW test drive typically lasts 30–60 minutes, allowing you to experience the vehicle in various driving conditions. Extended drives can be arranged for select models.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)"><span>What documents do I need for a test drive?</span><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
+        <div class="faq-a"><p>You'll need a valid driver's license and proof of insurance. Our dealership team will handle all other requirements upon arrival.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)"><span>Can I configure a BMW online?</span><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
+        <div class="faq-a"><p>Yes! Use the Configure form above to start your BMW configuration. A specialist will reach out to finalize your order and provide pricing details.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)"><span>What financing options are available?</span><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
+        <div class="faq-a"><p>BMW Financial Services offers a range of options including hire purchase, PCP finance, and leasing. Our advisors will tailor a plan to suit your needs.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)"><span>How long is the BMW warranty?</span><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
+        <div class="faq-a"><p>All new BMW vehicles come with a 3-year/unlimited kilometre manufacturer warranty, backed by BMW Roadside Assistance for total peace of mind.</p></div>
+      </div>
+    </div>
+    <div class="faq-cta reveal rd1">
+      <div>
+        <h3>Still Have Questions?</h3>
+        <p>Our BMW specialists are available six days a week to assist you with any enquiry — from technical specifications to financing and delivery.</p>
+      </div>
+      <a href="tel:+18008311117">Call Us Now →</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="ft-top">
+    <div class="ft-brand">
+      <svg viewBox="0 0 130 42" fill="none" height="36" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="21" cy="21" r="19.5" stroke="rgba(255,255,255,.3)" stroke-width="1.5" fill="none"/>
+        <path d="M21 7A14 14 0 0135 21L21 21Z" fill="#1c69d4" opacity=".85"/>
+        <path d="M21 35A14 14 0 017 21L21 21Z" fill="#1c69d4" opacity=".85"/>
+        <path d="M21 7A14 14 0 007 21L21 21Z" fill="white" opacity=".85"/>
+        <path d="M21 35A14 14 0 0035 21L21 21Z" fill="white" opacity=".85"/>
+        <text x="48" y="17" font-family="'Barlow Condensed',sans-serif" font-size="15" font-weight="800" letter-spacing="2" fill="white">BMW</text>
+        <text x="48" y="31" font-family="'Barlow',sans-serif" font-size="8" font-weight="300" letter-spacing="3.5" fill="rgba(255,255,255,.4)">SHEER DRIVING</text>
+      </svg>
+      <p>The world's leading manufacturer of premium automobiles and financial services — since 1916.</p>
+      <div class="social-links">
+        <a href="#" class="soc-link"><svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></a>
+        <a href="#" class="soc-link"><svg viewBox="0 0 24 24"><path d="M4 4l16 16M4 20L20 4"/></svg></a>
+        <a href="#" class="soc-link"><svg viewBox="0 0 24 24"><path d="M22.54 6.42a2.78 2.78 0 00-1.95-1.95C18.88 4 12 4 12 4s-6.88 0-8.59.47a2.78 2.78 0 00-1.95 1.95A29 29 0 001 12a29 29 0 00.46 5.58 2.78 2.78 0 001.95 1.95C5.12 20 12 20 12 20s6.88 0 8.59-.47a2.78 2.78 0 001.95-1.95A29 29 0 0023 12a29 29 0 00-.46-5.58z"/><polygon points="9.75 15.02 15.5 12 9.75 8.98 9.75 15.02"/></svg></a>
+        <a href="#" class="soc-link"><svg viewBox="0 0 24 24"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg></a>
+      </div>
+    </div>
+    <div class="ft-col"><h5>Models</h5><ul><li><a href="models.html">3 Series</a></li><li><a href="models.html">5 Series</a></li><li><a href="models.html">7 Series</a></li><li><a href="models.html">X Models</a></li><li><a href="models.html">M Models</a></li><li><a href="models.html">i Models</a></li></ul></div>
+    <div class="ft-col"><h5>Services</h5><ul><li><a href="#">BMW Financial</a></li><li><a href="#">ConnectedDrive</a></li><li><a href="#">BMW Charging</a></li><li><a href="#">Service & Parts</a></li><li><a href="#">My BMW App</a></li></ul></div>
+    <div class="ft-col"><h5>Quick Links</h5><ul><li><a href="index.html">Home</a></li><li><a href="models.html">All Models</a></li><li><a href="contact.html">Test Drive</a></li><li><a href="contact.html">Find Dealer</a></li><li><a href="contact.html">Contact Us</a></li></ul></div>
+  </div>
+  <div class="ft-bot">
+    <p>© 2025 BMW AG. All Rights Reserved.</p>
+    <div class="ft-legal"><a href="#">Legal</a><a href="#">Privacy</a><a href="#">Cookies</a><a href="#">Accessibility</a></div>
+  </div>
+</footer>
+
+<script>
+const hbtn=document.getElementById('hbtn'),mm=document.getElementById('mmenu');let mo=false;
+hbtn.addEventListener('click',()=>{mo=!mo;mm.classList.toggle('open',mo)});
+document.querySelectorAll('.mob').forEach(l=>l.addEventListener('click',()=>{mo=false;mm.classList.remove('open')}));
+// Form tabs
+document.querySelectorAll('.ftab').forEach(tab=>{
+  tab.addEventListener('click',function(){
+    document.querySelectorAll('.ftab').forEach(t=>t.classList.remove('active'));
+    document.querySelectorAll('.contact-form').forEach(f=>f.classList.remove('active'));
+    this.classList.add('active');
+    document.getElementById('tab-'+this.dataset.tab).classList.add('active');
+  });
+});
+// Car select
+function selectCar(el){document.querySelectorAll('.car-opt').forEach(c=>c.classList.remove('selected'));el.classList.add('selected')}
+// Submit
+function submitForm(){
+  document.querySelectorAll('.contact-form').forEach(f=>f.style.display='none');
+  document.querySelector('.form-tabs').style.display='none';
+  document.querySelector('.form-title').style.display='none';
+  document.querySelector('.form-sub').style.display='none';
+  const s=document.getElementById('formSuccess');
+  s.style.display='block';
+  s.classList.add('show');
+}
+function resetForm(){
+  document.querySelectorAll('.contact-form').forEach(f=>{f.style.display='';f.classList.remove('active')});
+  document.getElementById('tab-test-drive').classList.add('active');
+  document.querySelector('.form-tabs').style.display='';
+  document.querySelector('.form-title').style.display='';
+  document.querySelector('.form-sub').style.display='';
+  const s=document.getElementById('formSuccess');s.style.display='none';s.classList.remove('show');
+}
+// FAQ
+function toggleFaq(btn){const item=btn.parentElement;item.classList.toggle('open')}
+// Reveal
+const ro=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible')}),{threshold:.1,rootMargin:'0px 0px -30px 0px'});
+document.querySelectorAll('.reveal').forEach(e=>ro.observe(e));
+</script>
+</body>
+</html>
